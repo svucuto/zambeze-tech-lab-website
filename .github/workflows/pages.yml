@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Obter código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
       - name: Preparar ficheiros públicos
         run: |
           mkdir -p _site
@@ -27,7 +27,7 @@ jobs:
       - name: Configurar Pages
         uses: actions/configure-pages@v5
       - name: Carregar website
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: _site
       - name: Publicar
