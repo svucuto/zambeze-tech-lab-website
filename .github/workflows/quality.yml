@@ -1,0 +1,46 @@
+name: Verificar qualidade do website publicado
+on:
+  workflow_run:
+    workflows: [Publicar website no GitHub Pages]
+    types: [completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lighthouse:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter código
+        uses: actions/checkout@v4
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirmar disponibilidade HTTPS
+        run: curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors --output /dev/null https://svucuto.github.io/zambeze-tech-lab-website/
+      - name: Auditar versão móvel
+        run: |
+          mkdir -p quality
+          npm exec --yes --package=lighthouse@12.8.2 -- lighthouse https://svucuto.github.io/zambeze-tech-lab-website/ --chrome-flags="--headless=new --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path=quality/lighthouse-mobile --quiet
+      - name: Registar resultados reais
+        run: |
+          node --input-type=module <<'NODE'
+          import {readFileSync,writeFileSync,appendFileSync} from 'node:fs';
+          const report=JSON.parse(readFileSync('quality/lighthouse-mobile.report.json','utf8'));
+          const scores=Object.fromEntries(Object.entries(report.categories).map(([k,v])=>[k,Math.round(v.score*100)]));
+          const failed=Object.values(report.audits).filter(a=>a.score===0).map(a=>({id:a.id,title:a.title,description:a.description,details:a.details}));
+          const result={url:report.finalDisplayedUrl,time:report.fetchTime,version:report.lighthouseVersion,scores,failed,warnings:report.runWarnings};
+          writeFileSync('quality/resumo.json',JSON.stringify(result,null,2));
+          console.log(JSON.stringify(result,null,2));
+          appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## Lighthouse móvel\n\n'+Object.entries(scores).map(([k,v])=>`- ${k}: ${v}`).join('\n')+'\n');
+          const targets={performance:90,accessibility:95,'best-practices':95,seo:95};
+          if(Object.entries(targets).some(([k,v])=>scores[k]<v))process.exitCode=1;
+          NODE
+      - name: Guardar evidências da auditoria
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-mobile
+          path: quality/
+          retention-days: 30
