@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://svucuto.github.io/zambeze-tech-lab-website/sitemap.xml
+Sitemap: https://zambezetechlab.com/sitemap.xml

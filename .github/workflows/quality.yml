@@ -18,11 +18,11 @@ jobs:
         with:
           node-version: '22'
       - name: Confirmar disponibilidade HTTPS
-        run: curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors --output /dev/null https://svucuto.github.io/zambeze-tech-lab-website/
+        run: curl --fail --silent --show-error --retry 6 --retry-delay 5 --retry-all-errors --output /dev/null https://zambezetechlab.com/
       - name: Auditar versão móvel
         run: |
           mkdir -p quality
-          npm exec --yes --package=lighthouse@12.8.2 -- lighthouse https://svucuto.github.io/zambeze-tech-lab-website/ --chrome-flags="--headless=new --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path=quality/lighthouse-mobile --quiet
+          npm exec --yes --package=lighthouse@12.8.2 -- lighthouse https://zambezetechlab.com/ --chrome-flags="--headless=new --disable-dev-shm-usage" --only-categories=performance,accessibility,best-practices,seo --output=json --output=html --output-path=quality/lighthouse-mobile --quiet
       - name: Registar resultados reais
         run: |
           node --input-type=module <<'NODE'

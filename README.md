@@ -4,8 +4,9 @@ Website estático em português de Moçambique. HTML5, CSS e JavaScript, sem dep
 
 ## Endereços
 
-Endereço previsto para GitHub Pages: https://svucuto.github.io/zambeze-tech-lab-website/
-Repositório previsto: https://github.com/svucuto/zambeze-tech-lab-website
+Endereço oficial: https://zambezetechlab.com/
+Endereço anterior do GitHub Pages (histórico): https://svucuto.github.io/zambeze-tech-lab-website/
+Repositório: https://github.com/svucuto/zambeze-tech-lab-website
 O estado efectivo da publicação e os resultados de produção constam no relatório de entrega.
 
 ## Organização
@@ -49,7 +50,7 @@ Não precisa de executar npm nem de instalar bibliotecas para servir este websit
 
 ## Pré-visualização
 
-Na pasta do website, execute `python -m http.server 4173 --bind 127.0.0.1` e abra `http://127.0.0.1:4173/`. Antes de publicar, teste também servido sob `/zambeze-tech-lab-website/` para validar os caminhos do GitHub Pages.
+Na pasta do website, execute `python -m http.server 4173 --bind 127.0.0.1` e abra `http://127.0.0.1:4173/`. Antes de publicar, teste a página na raiz e, se necessário, num subdirectório para validar os caminhos relativos.
 
 ## GitHub Pages
 
@@ -57,7 +58,7 @@ Configure **Settings → Pages → Source: GitHub Actions**. O workflow publica 
 
 O HTTPS é fornecido pelo GitHub Pages. Confirme a opção Enforce HTTPS quando disponível. Para mudar de endereço, actualize `site.config.json`, execute o sincronizador e reveja canonical, Open Graph, JSON-LD, sitemap, robots e a página 404. Os endereços absolutos na 404 permitem recuperar também URLs inválidos em caminhos profundos.
 
-O `robots.txt` de um site de projecto fica no subdirectório. Os motores consultam o robots na raiz do host; por isso não se deve assumir que o ficheiro deste projecto controla todo o host `svucuto.github.io`.
+O domínio próprio serve o `robots.txt` na raiz. O ficheiro referencia o sitemap no endereço oficial.
 
 ## Formulário e privacidade
 
@@ -67,15 +68,15 @@ O preenchimento não substitui uma proposta comercial. O serviço externo pode r
 
 ## Google Search Console
 
-1. Depois da publicação validada, adicionar a propriedade **Prefixo de URL** com o URL exacto publicado.
-2. Verificar a propriedade usando um dos métodos disponibilizados pela Google (ficheiro HTML ou meta tag fornecidos pela conta do proprietário).
-3. Publicar a alteração e confirmar a verificação.
+1. Depois da publicação validada, adicionar a propriedade **Domínio** com `zambezetechlab.com` no Google Search Console (ou Prefixo de URL com o endereço HTTPS exacto).
+2. Verificar a propriedade com o registo DNS TXT de verificação fornecido pela Google.
+3. Manter o registo de verificação e confirmar a titularidade.
 4. Submeter `sitemap.xml` e inspeccionar o URL da página inicial.
 5. Acompanhar indexação e eventuais erros. A publicação e a existência do sitemap não garantem indexação.
 
-## Domínio próprio futuro
+## Domínio próprio
 
-Não foi comprado nenhum domínio. Quando existir um domínio autorizado, configurar os registos DNS conforme a documentação do GitHub Pages, definir o domínio em Settings → Pages, acrescentar `CNAME` ao artefacto do workflow, actualizar todos os metadados e confirmar o certificado HTTPS. Não acrescentar um CNAME fictício.
+O domínio `zambezetechlab.com` foi adquirido e configurado pelo proprietário no GitHub Pages e na Namecheap. O workflow usa GitHub Actions; o domínio é gerido em Settings → Pages. Manter os registos DNS oficiais e o TXT de verificação, bem como Enforce HTTPS. Em futuras mudanças de domínio, actualizar os metadados, o sitemap, robots e a auditoria de qualidade.
 
 ## Qualidade e limites
 
