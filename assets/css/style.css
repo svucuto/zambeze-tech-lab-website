@@ -8,3 +8,11 @@
 @media(max-width:374px){.container{width:calc(100% - 32px)}.hero h1{font-size:2.8rem}.hero .eyebrow{font-size:.55rem}.hero .actions{gap:18px}.hero .button{width:100%}.hero .text-link{width:100%;text-align:center}.hero-bottom i{margin-inline:3px}.map-heading{font-size:.53rem;padding-inline:20px}.map-center{padding-inline:20px;gap:17px}.map-center p{font-size:1.25rem}.logo-tile{width:75px}.map-services{padding-inline:20px}.map-services small{font-size:.7rem}.map-services strong{font-size:.92rem}.map-footer{padding-inline:20px}.case-visual{min-height:270px}.product-intro h3{font-size:2.2rem}.contact-details>div{grid-template-columns:88px 1fr;gap:10px}.footer-grid{grid-template-columns:1fr}.footer-brand{grid-column:auto}.process-list h3{font-size:.86rem}.final-cta .actions{flex-direction:column;align-items:flex-start}.final-cta .button{width:100%}.quote-box{padding:23px 17px}.quote-box h3{font-size:1.25rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 .error-eyebrow{margin-top:60px}
+/* Contactos e acesso persistente ao WhatsApp: sem bibliotecas ou pedidos externos. */
+.contact-details dd,.footer-grid > div{min-width:0;overflow-wrap:anywhere}
+.whatsapp-float{position:fixed;right:max(20px,env(safe-area-inset-right));bottom:max(20px,env(safe-area-inset-bottom));z-index:15;display:flex;align-items:center;justify-content:center;width:56px;height:56px;border:2px solid #fff;border-radius:50%;background:#12834a;color:#fff;box-shadow:0 4px 18px #06253c33;text-decoration:none;transition:background .15s}
+.whatsapp-float:hover{background:#0b6539}
+.whatsapp-float:focus-visible{outline:3px solid #002d52;outline-offset:3px;box-shadow:0 0 0 8px #fff}
+html{scroll-padding-bottom:90px}
+.footer,.document-footer{padding-bottom:90px}
+@media(max-width:767px){.whatsapp-float{right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));width:52px;height:52px}.whatsapp-float svg{width:28px;height:28px}}

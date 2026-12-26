@@ -33,14 +33,14 @@ Os SVG pequenos da interface são ícones funcionais genéricos, sem substituir 
 
 - Telefone e WhatsApp: +258 86 010 1028, a partir do número fornecido pelo proprietário e do indicativo de Moçambique.
 - Localização: Tete, Moçambique.
-- Email: ainda não fornecido; não publicado.
+- Email institucional: geral@zambezetechlab.com (Zoho Mail; envio e recepção confirmados pelo proprietário).
 - Redes sociais: ainda não fornecidas; não publicadas.
 
 ## Actualização
 
 1. Edite os dados em `site.config.json`.
 2. Execute `node scripts/configure.mjs` (Node 22 ou posterior recomendado apenas para manutenção).
-3. Reveja as páginas e a política de privacidade. Um novo email ou rede social requer acrescentar os elementos HTML correspondentes.
+3. Reveja as páginas e a política de privacidade. O sincronizador actualiza o e-mail já publicado; novos canais requerem acrescentar os elementos HTML correspondentes.
 4. Actualize os serviços e as mensagens em `index.html`; mantenha cada CTA relacionado com o serviço.
 5. Para novos produtos, acrescente um artigo à secção `#produtos`, indicando o estado real do produto. Não mude o estado do HIS sem validação do proprietário.
 6. Para novos casos, obtenha autorização e use capturas reais; acrescente um artigo a `#portfolio`.
@@ -62,7 +62,7 @@ O domínio próprio serve o `robots.txt` na raiz. O ficheiro referencia o sitema
 
 ## Formulário e privacidade
 
-O formulário usa validação HTML nativa e compõe uma ligação `wa.me` no navegador. O visitante revê e envia a mensagem no WhatsApp; o website não afirma que enviou nem guarda os campos em cookies, localStorage ou servidor próprio. Com JavaScript desactivado, permanece uma ligação directa para WhatsApp e instruções para o pedido.
+O formulário usa validação HTML nativa e compõe uma ligação `wa.me` no navegador. O botão flutuante permite abrir uma conversa WhatsApp em todas as páginas, mesmo sem JavaScript. O visitante revê e envia a mensagem no WhatsApp; o website não afirma que enviou nem guarda os campos em cookies, localStorage ou servidor próprio. Com JavaScript desactivado, permanece uma ligação directa para WhatsApp e instruções para o pedido.
 
 O preenchimento não substitui uma proposta comercial. O serviço externo pode receber o conteúdo da ligação quando esta é aberta. Não introduzir dados clínicos, credenciais ou informação confidencial. Antes de introduzir analytics ou um fornecedor de formulários, obter autorização e rever a política de privacidade.
 
